@@ -11,12 +11,35 @@ else:
 class Venda:
     """Classe que representa uma venda com múltiplos itens."""
 
+    # Atributo de CLASSE: é único e compartilhado por todas as vendas.
+    # O "_" avisa que ninguém de fora deve alterá-lo diretamente.
+    _total_vendas = 0
+
     def __init__(self, pagamento=None):
+        # Cada nova venda criada aumenta o contador da classe.
+        # Usamos Venda._total_vendas (e não self._total_vendas), senão o
+        # Python criaria um atributo novo só nesse objeto.
+        Venda._total_vendas += 1
+        self.__numero = Venda._total_vendas
         self.__data = datetime.now()
         self.__valor_total = 0.0
         self.__itens = []
         # Mantém a compatibilidade com chamadas antigas como Venda().
         self.__pagamento = pagamento if pagamento is not None else PagamentoDebito()
+
+    @staticmethod
+    def get_total_vendas():
+        """Retorna quantas vendas já foram criadas no sistema.
+
+        É um método estático: pode ser chamado pela classe
+        (Venda.get_total_vendas()) ou por um objeto (venda.get_total_vendas()).
+        """
+        return Venda._total_vendas
+
+    @property
+    def numero(self):
+        """Retorna o número sequencial da venda (1, 2, 3, ...)."""
+        return self.__numero
 
     @property
     def data(self):
