@@ -10,11 +10,27 @@ class Produto:
     def descricao(self):
         """Retorna a descrição do produto."""
         return self.__descricao
+
+    @descricao.setter
+    def descricao(self, descricao):
+        """Altera a descrição, desde que não seja vazia."""
+        if descricao.strip() == "":
+            print("Descrição não pode ser vazia.")
+        else:
+            self.__descricao = descricao.strip()
     
     @property
     def preco_unitario(self):
         """Retorna o preço unitário do produto."""
         return self.__preco_unitario
+
+    @preco_unitario.setter
+    def preco_unitario(self, preco):
+        """Altera o preço, desde que seja maior que zero."""
+        if preco <= 0:
+            print("Preço deve ser maior que zero.")
+        else:
+            self.__preco_unitario = preco
     
     @property
     def estoque(self):
