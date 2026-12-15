@@ -1,11 +1,24 @@
 class Produto:
     """Classe que representa um produto no estoque."""
     
-    def __init__(self, descricao, preco_unitario, estoque):
+    def __init__(self, descricao, preco_unitario, estoque, codigo=None):
+        # O código é gerado pelo banco (ProdutoDAO.adicionar). Enquanto o
+        # produto não for salvo, ele fica como None.
+        self.__codigo = codigo
         self.__descricao = descricao
         self.__preco_unitario = preco_unitario
         self.__estoque = estoque
     
+    @property
+    def codigo(self):
+        """Retorna o código do produto no banco (None se ainda não foi salvo)."""
+        return self.__codigo
+
+    @codigo.setter
+    def codigo(self, codigo):
+        """Define o código (usado pelo ProdutoDAO ao salvar o produto)."""
+        self.__codigo = None if codigo is None else str(codigo)
+
     @property
     def descricao(self):
         """Retorna a descrição do produto."""
